@@ -1,0 +1,23 @@
+version: '3'
+
+services:
+  db:
+    image: postgres:14.5
+    container_name: politutorias_db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    container_name: azurite_simulator
+    ports:
+      - "10000:10000"
+    volumes:
+      - ./data/azurite:/data
+    command: azurite --blobHost 0.0.0.0
